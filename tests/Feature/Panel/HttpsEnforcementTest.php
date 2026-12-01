@@ -39,4 +39,24 @@ class HttpsEnforcementTest extends TestCase
             ->assertOk()
             ->assertHeader('Strict-Transport-Security', 'max-age=31536000');
     }
+
+    public function test_login_accepts_https_forwarded_by_a_configured_proxy(): void
+    {
+        config(['app.trusted_proxies' => ['127.0.0.1']]);
+
+        $this->withServerVariables([
+            'REMOTE_ADDR' => '127.0.0.1',
+            'HTTP_X_FORWARDED_PROTO' => 'https',
+        ])->get('/panel/login')->assertOk();
+    }
+
+    public function test_login_rejects_forwarded_https_from_an_untrusted_proxy(): void
+    {
+        config(['app.trusted_proxies' => ['192.0.2.1']]);
+
+        $this->withServerVariables([
+            'REMOTE_ADDR' => '127.0.0.1',
+            'HTTP_X_FORWARDED_PROTO' => 'https',
+        ])->get('/panel/login')->assertRedirect('https://localhost/panel/login');
+    }
 }
