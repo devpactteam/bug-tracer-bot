@@ -53,9 +53,15 @@ class AddSupportUserCommand extends Command
         ], 'support');
 
         $categories = config('incident.categories', []);
+        $choices = [];
+        foreach ($categories as $key => $meta) {
+            $choices[$key] = $meta['label'] ?? $key;
+        }
+        $choices['all'] = 'همه دسته‌ها';
+
         $selected = $this->choice(
             'دسته‌بندی مشکلاتی که پوشش می‌دهد (چند گزینه، با کاما جدا کنید)',
-            [...array_keys($categories), 'all'],
+            $choices,
             'all',
             null,
             true
