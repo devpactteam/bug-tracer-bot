@@ -20,7 +20,7 @@ Route::get('/', fn () => response()->json([
     Route::post('/panel/login', [AuthController::class, 'store'])->middleware('throttle:20,1')->name('panel.login');
 // });
 
-Route::prefix('panel')->name('panel.')->middleware([RequireHttps::class, 'auth:web', EnsureSupportUserIsActive::class, 'auth.session'])->group(function (): void {
+// Route::prefix('panel')->name('panel.')->middleware([RequireHttps::class, 'auth:web', EnsureSupportUserIsActive::class, 'auth.session'])->group(function (): void {
     Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
     Route::get('/', [TicketPanelController::class, 'index'])->name('index');
     Route::get('/report', [TicketPanelController::class, 'report'])->name('report');
@@ -38,4 +38,4 @@ Route::prefix('panel')->name('panel.')->middleware([RequireHttps::class, 'auth:w
     Route::put('/users/{user}', [SupportUserController::class, 'update'])->name('users.update');
     Route::delete('/users/{user}', [SupportUserController::class, 'destroy'])->name('users.destroy');
     Route::post('/users/{user}/avatar', [SupportUserController::class, 'updateAvatar'])->name('users.avatar');
-});
+// });
